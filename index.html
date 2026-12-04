@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Ramos · Data portfolio</title>
+<meta name="description" content="Data analysis and Power BI projects by Gustavo Ramos, data analyst in Porto.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --glaze: #F4F7FC;      /* page: white tile glaze */
+    --cobalt: #1D4E9E;     /* azulejo blue */
+    --cobalt-deep: #12346E;
+    --sky: #DCE6F5;        /* pale wash */
+    --ink: #142039;        /* text */
+    --slate: #4C5A73;      /* secondary text */
+    --ochre: #D99A1E;      /* used once: "live" marker */
+    --line: #C9D6EB;
+    --radius-s: 4px;
+    --radius-m: 10px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--glaze);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    font-variant-numeric: tabular-nums;
+  }
+  a { color: var(--cobalt); }
+  a:focus-visible, button:focus-visible {
+    outline: 3px solid var(--ochre);
+    outline-offset: 3px;
+    border-radius: var(--radius-s);
+  }
+
+  /* ---------- Layout ---------- */
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+  header.intro { padding: 88px 0 40px; }
+  .name {
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: clamp(2.6rem, 7vw, 4.6rem);
+    line-height: .95;
+    letter-spacing: -.01em;
+    margin: 0 0 20px;
+    color: var(--cobalt-deep);
+  }
+  .lede { max-width: 58ch; font-size: 1.25rem; color: var(--ink); margin: 0 0 24px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; }
+  .contact a { font-weight: 600; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  /* ---------- Projects ---------- */
+  .projects-head {
+    display: flex; align-items: end; justify-content: space-between;
+    flex-wrap: wrap; gap: 16px;
+    border-top: 2px solid var(--cobalt);
+    padding-top: 28px; margin-top: 8px;
+  }
+  h2 { font-stretch: 110%; font-weight: 750; font-size: 1.75rem; margin: 0; }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filters button {
+    font: inherit; font-size: .95rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1.5px solid var(--line); background: transparent; color: var(--slate);
+  }
+  .filters button[aria-pressed="true"] { background: var(--cobalt); border-color: var(--cobalt); color: #fff; }
+
+  .project-list { list-style: none; margin: 8px 0 0; padding: 0; }
+  .project {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 28px;
+    padding: 32px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius-m);
+    overflow: hidden;
+    background: var(--cobalt);
+    display: grid;
+    place-items: center;
+    color: #fff;
+    font-stretch: 125%;
+    font-weight: 800;
+    font-size: 2.4rem;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .project h3 { font-stretch: 105%; font-weight: 750; font-size: 1.45rem; line-height: 1.2; margin: 0 0 6px; }
+  .status { font-size: .9rem; font-weight: 600; color: var(--slate); margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .status .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .status.live .dot { background: var(--ochre); }
+  .project p.desc { margin: 0 0 14px; max-width: 62ch; color: var(--ink); }
+  .tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 0; margin: 0 0 18px; list-style: none; }
+  .tools li { font-size: .85rem; font-weight: 600; color: var(--cobalt-deep); background: var(--sky); padding: 2px 10px; border-radius: var(--radius-s); }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-block; font-weight: 650; font-size: .98rem; text-decoration: none;
+    padding: 9px 16px; border-radius: var(--radius-s);
+    border: 1.5px solid var(--cobalt); color: var(--cobalt);
+  }
+  .btn.primary { background: var(--cobalt); color: #fff; }
+  .btn:hover { background: var(--cobalt-deep); border-color: var(--cobalt-deep); color: #fff; }
+  .empty { padding: 32px 0; color: var(--slate); }
+
+  footer { padding: 48px 0 64px; color: var(--slate); font-size: .95rem; }
+
+  @media (max-width: 640px) {
+    header.intro { padding-top: 36px; }
+    .project { grid-template-columns: 1fr; gap: 16px; }
+    .thumb { max-width: 320px; }
+  }
+</style>
+</head>
+<body>
+
+<main class="wrap">
+  <header class="intro">
+    <h1 class="name">Gustavo<br>Ramos</h1>
+    <p class="lede">Data analyst in Porto. I build Power BI reports and Python pipelines that turn messy data into answers. Below are projects you can open and explore.</p>
+    <ul class="contact" id="contact"></ul>
+  </header>
+
+  <section aria-labelledby="projects-title">
+    <div class="projects-head">
+      <h2 id="projects-title">Projects</h2>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects by tool"></div>
+    </div>
+    <ul class="project-list" id="projects"></ul>
+  </section>
+
+  <footer>
+    <p>Data and code for every project are on <a href="https://github.com/gapr97">GitHub</a>.</p>
+  </footer>
+</main>
+
+<script>
+/* =====================================================================
+   EDIT HERE: your details and your projects.
+   To add a project, copy one { ... } block and change the values.
+   Leave a link as "" to hide its button.
+   ===================================================================== */
+const ME = {
+  github:   "https://github.com/gapr97",
+  linkedin: "",   // e.g. "https://www.linkedin.com/in/your-name"
+  email:    "",   // e.g. "you@example.com"
+  cv:       "",   // e.g. "cv.pdf" after uploading it to this repo
+};
+
+const PROJECTS = [
+  {
+    title: "Age of Empires II Civ Explorer",
+    status: "In progress",          // "Live" lights up the marker
+    description: "Pick any of the 56 civilizations and see its bonuses, missing techs, which units counter it and which maps suit it. Built from the game's tech-tree data and 42,000 simulated unit matchups.",
+    tools: ["Power BI", "Python", "Data modelling"],
+    image: "img/aoe2-cover.svg",    // swap for a screenshot of your report when it's ready
+    links: {
+      interactive: "",              // Power BI "Publish to web" or app link
+      code: "https://github.com/gapr97/aoe2-civ-explorer",
+      download: "",                 // e.g. link to the .pbix on GitHub
+    },
+  },
+];
+/* ===================================================================== */
+
+// ---- contact links ----
+(function () {
+  const ul = document.getElementById("contact");
+  const items = [
+    ["GitHub", ME.github],
+    ["LinkedIn", ME.linkedin],
+    ["Email", ME.email && "mailto:" + ME.email],
+    ["CV", ME.cv],
+  ];
+  for (const [label, href] of items) {
+    if (!href) continue;
+    const li = document.createElement("li");
+    li.innerHTML = `<a href="${href}">${label}</a>`;
+    ul.appendChild(li);
+  }
+})();
+
+// ---- projects + tool filter ----
+(function () {
+  const list = document.getElementById("projects");
+  const filters = document.getElementById("filters");
+  const tools = ["All", ...new Set(PROJECTS.flatMap(p => p.tools))];
+  let active = "All";
+
+  const esc = s => String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[ch]));
+
+  function thumb(p) {
+    if (p.image) return `<div class="thumb"><img src="${esc(p.image)}" alt="Cover image for ${esc(p.title)}"></div>`;
+    // no image yet: plain blue panel with the project's initials
+    const initials = p.title.split(/\s+/).filter(w => /^[A-Z]/.test(w)).slice(0, 3).map(w => w[0]).join("");
+    return `<div class="thumb" aria-hidden="true">${esc(initials)}</div>`;
+  }
+
+  function render() {
+    const shown = PROJECTS.filter(p => active === "All" || p.tools.includes(active));
+    if (!shown.length) {
+      list.innerHTML = `<li class="empty">No ${esc(active)} projects yet. Choose another tool to see more.</li>`;
+      return;
+    }
+    list.innerHTML = shown.map((p, i) => {
+      const l = p.links || {};
+      const live = p.status.toLowerCase() === "live";
+      const buttons = [
+        l.interactive && `<a class="btn primary" href="${esc(l.interactive)}">Open interactive version</a>`,
+        l.code && `<a class="btn" href="${esc(l.code)}">View code and data</a>`,
+        l.download && `<a class="btn" href="${esc(l.download)}">Download report</a>`,
+      ].filter(Boolean).join("");
+      return `<li class="project">
+        ${thumb(p)}
+        <div>
+          <h3>${esc(p.title)}</h3>
+          <p class="status${live ? " live" : ""}"><span class="dot"></span>${esc(p.status)}</p>
+          <p class="desc">${esc(p.description)}</p>
+          <ul class="tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
+          <div class="actions">${buttons}</div>
+        </div>
+      </li>`;
+    }).join("");
+  }
+
+  filters.innerHTML = tools.map(t =>
+    `<button type="button" aria-pressed="${t === active}">${esc(t)}</button>`).join("");
+  filters.addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b) return;
+    active = b.textContent;
+    filters.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    render();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

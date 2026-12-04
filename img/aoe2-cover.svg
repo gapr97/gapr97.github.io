@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#1D4E9E"/>
+  <!-- rising sun -->
+  <circle cx="290" cy="118" r="46" fill="#DCE6F5" opacity=".35"/>
+  <!-- hills -->
+  <path d="M0 250 Q110 205 220 238 T400 228 V300 H0Z" fill="#12346E"/>
+  <!-- generic stone keep with crenellations -->
+  <g fill="#F4F7FC">
+    <path d="M118 250 V130 h14 v-14 h14 v14 h14 v-14 h14 v14 h14 v-14 h14 v14 h14 V250Z"/>
+    <path d="M86 250 V168 h10 v-10 h10 v10 h10 v-10 h10 v10 h4 V250Z"/>
+    <path d="M222 250 V168 h4 v-10 h10 v10 h10 v-10 h10 v10 h10 V250Z"/>
+  </g>
+  <!-- gate and windows -->
+  <path d="M154 250 v-38 a14 14 0 0 1 28 0 v38Z" fill="#12346E"/>
+  <rect x="140" y="150" width="8" height="16" rx="4" fill="#12346E"/>
+  <rect x="188" y="150" width="8" height="16" rx="4" fill="#12346E"/>
+  <!-- banner -->
+  <path d="M168 116 V78" stroke="#F4F7FC" stroke-width="3"/>
+  <path d="M170 80 h30 l-8 9 l8 9 h-30Z" fill="#D99A1E"/>
+</svg>

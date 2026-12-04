@@ -158,7 +158,6 @@ const PROJECTS = [
   {
     title: "Age of Empires II Civ Explorer",
     status: "In progress",          // "Live" lights up the marker
-    description: "Pick any of the 56 civilizations and see its bonuses, missing techs, which units counter it and which maps suit it. Built from the game's tech-tree data and 42,000 simulated unit matchups.",
     tools: ["Power BI", "Python", "Data modelling"],
     image: "img/aoe2-cover.svg",    // swap for a screenshot of your report when it's ready
     links: {
@@ -222,7 +221,7 @@ const PROJECTS = [
         <div>
           <h3>${esc(p.title)}</h3>
           <p class="status${live ? " live" : ""}"><span class="dot"></span>${esc(p.status)}</p>
-          <p class="desc">${esc(p.description)}</p>
+          ${p.description ? `<p class="desc">${esc(p.description)}</p>` : ""}
           <ul class="tools">${p.tools.map(t => `<li>${esc(t)}</li>`).join("")}</ul>
           <div class="actions">${buttons}</div>
         </div>
